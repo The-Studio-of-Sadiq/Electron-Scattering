@@ -1,4 +1,4 @@
-"""Generate the four architecture figures (SVG) for the v1.2 paper.
+"""Generate the four architecture figures (SVG) for the v2.0 paper.
 
 Usage: python docs/figures/make_figures.py docs/figures
 Render to PNG with any headless browser, e.g. msedge --headless --screenshot.
@@ -99,7 +99,7 @@ class Fig:
 
 
 # ---------------------------------------------------------------- Figure 1
-f = Fig(1500, 1000, "Electron Scattering Simulator v1.2: system context")
+f = Fig(1500, 1000, "Electron Scattering Simulator v2.0: system context")
 f.box(30, 380, 270, 230, "Researcher / student", [
     "Chooses target, projectile,", "  energy and models", "Runs and compares", "  calculations",
     "Uploads measured data"], "slate")
@@ -124,7 +124,7 @@ f.box(1110, 320, 360, 230, "Optional server", [
 f.box(1110, 610, 360, 160, "Reference and lab data", [
     "NIST SRD 64, literature,", "  measurements (.csv, .dat)"], "purple")
 f.box(370, 800, 660, 160, "GitHub repository and CI (GitHub Actions)", [
-    "Parity test: WebAssembly = native gfortran", "  in 21 cases; = reference tables in 13",
+    "Parity test: WebAssembly vs native gfortran", "  in 21 cases (rel. tol. 1e-5); vs tables in 13",
     "Server test: real ELSEPA, no silent fallback"], "red")
 f.arrow([(300, 495), (368, 495)], "uses", 334, 482, both=True)
 f.arrow([(1108, 175), (1032, 175)], "HTTPS", 1070, 162)
@@ -147,7 +147,7 @@ f.box(370, 250, 270, 270, "Input-deck builder", [
     "Fixed-column format"], "blue", size=19)
 f.arrow([(330, 255), (368, 330)])
 f.arrow([(330, 560), (368, 450)])
-f.box(680, 90, 500, 650, "ELSEPA 2021 (unmodified Fortran 90)", [], "green", fill="#f6fdf9")
+f.box(680, 90, 500, 650, "ELSEPA 2021 (Fortran 90 + build-time patch)", [], "green", fill="#f6fdf9")
 f.text(700, 152, "Salvat, Jablonski & Powell, CPC 261 (2021) 107704", 18, fill=MUTED, italic=True)
 f.box(700, 170, 225, 110, "ELSCATA", ["atoms"], "green", center=True)
 f.box(935, 170, 225, 110, "ELSCATM", ["molecules (IAM)"], "green", center=True)
@@ -177,7 +177,7 @@ f.box(950, 780, 230, 230, "Native", [
     "gfortran on the", "  optional server"], "orange", dashed=True, size=19)
 f.arrow([(815, 778), (815, 742)], "runs as", 880, 765)
 f.arrow([(1065, 778), (1065, 742)], dashed=True)
-f.text(940, 1042, "Same source; CI checks that both give identical output", 18, anchor="middle", fill=MUTED,
+f.text(940, 1042, "Same source; CI checks that both agree (rel. tol. 1e-5)", 18, anchor="middle", fill=MUTED,
        italic=True)
 f.box(1220, 90, 250, 330, "Output files", [
     "dcs_*.dat: DCS,", "  Sherman, σ_el, σ₁, σ₂", "scatamp.dat: f, g", "scfield.dat:", "  potentials",
@@ -256,7 +256,7 @@ def chip(x, y, w, t, s="", color="blue", h=78):
 
 band(85, 200, "blue", "Client", "in the browser")
 xs = [285, 435, 595, 745, 905]
-for x, (t, s, w) in zip(xs, [("React 19", "UI", 135), ("TypeScript", "5.8", 145), ("Vite 6", "build", 135),
+for x, (t, s, w) in zip(xs, [("React 19", "UI", 135), ("TypeScript", "7", 145), ("Vite 8", "build", 135),
                              ("Tailwind 4", "styling", 145), ("Recharts 3", "charts", 140)]):
     chip(x, 105, w, t, s)
 for x, (t, s, w) in zip([1060, 1205], [("KaTeX", "equations", 130), ("Motion, lucide", "animation, icons", 245)]):
@@ -277,10 +277,10 @@ for i, (t, s, w) in enumerate(chain):
         f.text(x + w + 12, 377, "+", 26, "bold", "middle", INK)
     x += w + 24
 chip(285, 425, 560, "Module Web Worker: one fresh instance per run", "input on stdin, output files read from memory", "green")
-chip(865, 425, 585, "Unmodified physics: only file I/O changed", "build script: wasm/build.sh", "green")
+chip(865, 425, 585, "Authors' files unmodified; documented patch", "build script: wasm/build.sh", "green")
 
 band(545, 120, "orange", "Optional server", "native ELSEPA")
-for x, (t, s, w) in zip([285, 470, 655, 830, 1015], [("Node.js", "runtime", 165), ("Express 4", "REST API", 165),
+for x, (t, s, w) in zip([285, 470, 655, 830, 1015], [("Node.js", "runtime", 165), ("Express 5", "REST API", 165),
                                                     ("multer", "uploads", 155), ("tsx / esbuild", "run, bundle", 165),
                                                     ("gfortran -O2", "ELSCATA, ELSCATM", 435)]):
     chip(x, 566, w, t, s, "orange")
@@ -290,7 +290,7 @@ chip(285, 720, 560, "Docker (node:20-slim + gfortran)", "full app with native se
 chip(865, 720, 585, "Static hosting, browser only", "any static host (e.g. Vercel previews)", "purple")
 
 band(855, 120, "red", "Quality", "CI and tests")
-chip(285, 876, 560, "GitHub Actions: parity test", "21 cases: WASM = native gfortran", "red")
+chip(285, 876, 560, "GitHub Actions: parity test", "21 cases: WASM vs native gfortran", "red")
 chip(865, 876, 585, "Server test", "native ELSEPA, errors instead of fallbacks", "red")
 f.save("fig4_tech_stack.svg")
 print("ok")
