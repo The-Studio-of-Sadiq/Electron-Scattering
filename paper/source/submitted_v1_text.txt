@@ -1,0 +1,360 @@
+Electron Scattering Simulator: ELSEPA elastic-scattering calculations in the web browser
+Golam Kuadir Khan Princea,*, Md. Mahabub Hossainb, Pankaj Bhowmikc
+a Department of Electrical and Electronic Engineering, Faculty of Computer Science and Engineering, Hajee Mohammad Danesh Science and Technology University, Dinajpur 5200, Bangladesh
+b Department of Electronics and Communication Engineering, Faculty of Computer Science and Engineering, Hajee Mohammad Danesh Science and Technology University, Dinajpur 5200, Bangladesh
+c Department of Computer Science and Engineering, Faculty of Computer Science and Engineering, Hajee Mohammad Danesh Science and Technology University, Dinajpur 5200, Bangladesh
+* Corresponding author. E-mail: golamkuadirkhanprince@gmail.com
+E-mail addresses: golamkuadirkhanprince@gmail.com (G.K.K. Prince), mahabub@hstu.ac.bd (M.M. Hossain), pankaj.cshstu@gmail.com (P. Bhowmik)
+ORCID: G.K.K. Prince 0009-0009-6843-1775; M.M. Hossain 0000-0003-2840-5352; P. Bhowmik 0000-0003-2296-5308
+Abstract
+ELSEPA is the reference Fortran code for Dirac partial-wave calculations of elastic electron and positron scattering by atoms, ions, and molecules, but it must be compiled and driven through hand-written input files. The Electron Scattering Simulator runs the unmodified ELSEPA programs, compiled to WebAssembly, in the web browser, with no installation or server. A graphical workbench adds energy sweeps, run comparison, and overlay of experimental data. In automated tests over 20 cases, all cross sections equal those of native ELSEPA, and the results agree with the NIST SRD 64 database to within 0.04%, at 1.2–1.5 times the native run time.
+Keywords
+Elastic electron/positron scattering; Dirac partial-wave analysis; ELSEPA; WebAssembly
+Metadata
+Code metadata
+Nr
+Code metadata description
+Metadata
+C1
+Current code version
+v1.2.0
+C2
+Permanent link to code/repository used for this code version
+https://github.com/The-Studio-of-Sadiq/Electron-Scattering
+C3
+Legal code license
+MIT License (application code). The bundled ELSEPA source and data (Salvat, Jablonski and Powell [1]) remain under their authors' CPC Program Library licence; see Licence.txt.
+C4
+Code versioning system used
+git
+C5
+Software code languages, tools and services used
+TypeScript, React 19, Vite, Tailwind CSS 4, Recharts, KaTeX; ELSEPA Fortran 77 source compiled to WebAssembly with netlib f2c and Emscripten; optional server: Node.js/Express.js with GNU Fortran (gfortran)
+C6
+Compilation requirements, operating environments and dependencies
+Use: any modern web browser with WebAssembly and Web Worker support; no installation, and works offline once installed as a PWA. Optional self-hosted server: Node.js ≥ 18, npm, GNU Fortran (gfortran); Docker optional. Rebuilding the WebAssembly engine: Emscripten and netlib f2c (wasm/build.sh). Tested in desktop browsers and on Linux (Docker).
+C7
+If available, link to developer documentation/manual
+https://github.com/The-Studio-of-Sadiq/Electron-Scattering/blob/main/Documentation.md
+C8
+Support email for questions
+golamkuadirkhanprince@gmail.com
+1. Motivation and significance
+Elastic scattering of electrons and positrons by atoms, ions, and molecules underlies Auger-electron and X-ray photoelectron spectroscopy, electron-probe microanalysis, electron microscopy, and Monte Carlo simulation of electron transport and dosimetry, all of which need accurate differential and integrated cross sections and spin-polarization functions from relativistic quantum mechanics.
+ELSEPA, by Salvat, Jablonski, and Powell [1,2], is the de facto reference code for these calculations. It solves the radial Dirac equation by partial-wave analysis for a local central potential, with a choice of nuclear charge distributions, atomic electron densities, and exchange, correlation–polarization, and absorption models, a muffin-tin model for atoms in solids, and an independent-atom model for molecules (ELSCATM).
+Natively, ELSEPA is used by compiling the Fortran source, writing fixed-format input files by hand, and parsing and plotting plain-text output tables. This is a barrier for students, for researchers outside computational atomic physics, and for anyone exploring parameter space interactively. The Electron Scattering Simulator removes it: the original ELSEPA code, compiled to WebAssembly, runs inside a graphical workbench in the browser, with no installation, compiler, or server, and the workbench adds energy sweeps, run comparison, and overlay of experimental data. Its objectives are to (i) run the original ELSEPA code in the browser, without installation, compilation, or hand-written input files; (ii) visualize cross sections, spin observables, potentials, phase shifts, and amplitudes interactively; (iii) support parameter studies through energy sweeps, run comparison, and selectable physical models; (iv) overlay uploaded experimental data on calculated results; and (v) verify the browser engine automatically against native ELSEPA on every code change.
+In a typical session the user chooses a target, projectile, energy, and models, runs ELSEPA, and plots, saves, or exports the results. The source code of version 1.2.0 is archived on Zenodo [4].
+1.1. Related work
+ELSEPA [1] and its 2021 update [2] build on the relativistic partial-wave method of Fernández-Varea, Mayol, and Salvat [5], the RADIAL package for Dirac phase shifts [6], and the muffin-tin optical-model potential of Bote et al. [7].
+The Python wrapper pyelsepa [3] runs the native ELSEPA binaries through Docker from scripts and has been used in published work, for example to obtain elastic cross sections for ultrafast electron diffraction [8]. More generally, ELSEPA is used as a batch cross-section generator inside script-driven or Monte Carlo pipelines rather than interactively.
+ELSEPA-derived cross sections are used in the CASINO SEM simulation package [9] and serve as a benchmark for the Goudsmit–Saunderson multiple-scattering model in Geant4 [10], and applied Monte Carlo studies use ELSEPA as a cross-section source, for example in sensitivity analyses of SEM simulations [11] and secondary-electron-yield studies of Al2O3 [12], germanium [13], and SiO2 [14]. None of this work provides a graphical interface; to the authors’ knowledge, no graphical or web-based front end for ELSEPA has been reported before.
+2. Software description
+The Electron Scattering Simulator is a web application around ELSEPA’s ELSCATA (atoms) and ELSCATM (molecules) programs, compiled to WebAssembly so that they run in the browser. A hosted instance is available at https://electron-scattering.onrender.com, and details are in the repository’s Documentation.md.
+2.1. Software architecture
+Four figures describe the architecture: the system context (Fig. 1), the physics engine (Fig. 2), the data flow of a simulation request (Fig. 3), and the technology stack and deployment (Fig. 4). Vector (SVG) versions of the figures, and the script that draws them, are in the docs/figures folder of the repository.
+
+Fig. 1. System context: the browser application runs ELSEPA locally and can optionally use a server with native ELSEPA; runs are stored in the browser, and experimental data are imported by the user.
+Fig. 2 shows how the interface settings become an ELSEPA input deck, how ELSEPA computes the potential, phase shifts, amplitudes, and observables, and how its output files are parsed for display. Fig. 3 traces a simulation request through the router, which uses the native server when available and the browser engine otherwise, to the parsed, displayed, and stored results.
+
+Fig. 2. Physics engine: from interface settings to the ELSEPA input deck, the ELSEPA calculation, and the parsed results.
+
+Fig. 3. Data flow of a simulation request.
+The client is a React 19 and TypeScript single-page application (Vite, Tailwind CSS, Recharts, KaTeX), packaged as an installable Progressive Web App that works offline (Fig. 4). The engine is the original Fortran 77 source of the 2005 version of ELSEPA [1] with its 206 atomic data tables (Z = 1–103); only file handling was changed. The build translates the Fortran to C with netlib f2c [15] and compiles it with Emscripten [16] into a 0.24 MB WebAssembly module with 4 MB of preloaded data, avoiding the COMMON-block problems of direct Fortran-to-WebAssembly compilation. Each calculation runs in a Web Worker on a fresh module instance, so no state carries over between runs; the client writes the input deck and reads ELSEPA’s output files from an in-memory file system. An optional Express.js server (Docker) runs the same Fortran compiled with gfortran; when it is absent or fails, the browser engine is used. A simplified TypeScript model with approximate phase shifts is included for qualitative demonstrations only; it must be selected explicitly, and its results are marked as approximate.
+
+Fig. 4. Technology stack and deployment.
+2.2. Software functionalities
+The main features of the software are:
+Atomic workbench – ELSCATA calculations for electrons and positrons on neutral atoms and positive ions (Z = 1–103, E ≥ 10 eV), free or in a solid (muffin-tin model), with a choice of nuclear charge distribution (point, uniform, Fermi, Helm), electron density (Dirac–Fock, DHFS, TFD, TFM), exchange (Furness–McCarthy, Riley–Truhlar, Thomas–Fermi), correlation–polarization (Buckingham, LDA), and LDA absorption (Fig. 5). Outputs are the DCS (linear, logarithmic, or polar plots), the Sherman function and spin-rotation functions T and U, potentials, phase shifts, the input deck, the elastic, transport, and absorption cross sections, and ELSEPA’s warnings, all exportable as CSV or JSON; six presets load benchmark cases.
+Molecular mode (ELSCATM) – independent-atom calculations with orientational averaging, giving coherent and incoherent DCSs, for preset (H2O, CO2, CH4, N2, C6H6, UF6) or user-defined geometries.
+Energy spectrum sweep – ELSEPA runs at 16 energies from 10 eV to 1 MeV, with log–log plots of the elastic and transport cross sections, plus batch runs over lists of elements or energies.
+Saved runs and comparison – runs are stored locally with their parameters and can be imported and exported as JSON, overlaid (up to six), or compared as percentage differences.
+Experimental datasets – upload of experimental differential cross sections as .dat, .csv, or .txt files (angle and cross-section columns), which are plotted directly against the computed curves.
+In-browser ELSEPA engine – calculations run locally in WebAssembly, or natively on a self-hosted server with gfortran.
+
+Fig. 5. Input panel of the atomic workbench, set up for 100 keV electrons on gold (the preset used in Section 3).
+2.3. Testing and validation
+We validated the software at three levels: equivalence with native ELSEPA, agreement with an established reference database, and tests of the surrounding application code. All inputs, reference outputs, and scripts are in the repository, and the tests (a parity test, a server test, an output test, and a benchmark) run in GitHub Actions on every change. The data of the tables in this section are also provided as supplementary data.
+2.3.1. Equivalence with native ELSEPA
+The parity test (Table 1) covers H, Cu, Au, and Hg atoms, a gold ion, and H2O; electrons and positrons from 100 eV to 100 keV; the exchange, polarization, absorption, nuclear, density, and muffin-tin options; decks written by the application; and the two example inputs of the official ELSEPA distribution. It compares every number in every DCS output file, including the integrated cross sections, between the WebAssembly engine, gfortran-compiled ELSEPA, and, for cases 1–13, stored reference tables, with a relative tolerance of 10−5 (10−9 absolute for the Sherman function, and one unit in the last digit for ELSEPA’s two-digit error estimate). In the CI run for version 1.2.0 [18], all 60,862 values compared with the reference tables were identical. Of 86,421 values compared with native ELSEPA, every cross section and DCS value was identical; the 435 values that were not bit-identical were near-zero Sherman values or error estimates, reflecting differences between the f2c and gfortran math libraries.
+Table 1. Parity test cases (CI run [18]). Unless stated otherwise, atomic cases use a Fermi nucleus and the Dirac–Fock density; FM, Furness–McCarthy exchange; σel, total elastic cross section printed by ELSEPA. Cases 1–13 are also compared with reference tables (validations folder of the repository); cases 14–20 test the options added in version 1.2. In every case, all cross sections and DCS values agreed exactly.
+Case
+Target, projectile, energy
+Model options
+σel (a02)
+Values compared
+Result
+1
+H, e−, 1 keV
+FM exchange
+0.102034
+3,648
+Pass
+2
+Cu, e−, 1 keV
+FM exchange
+4.87794
+3,648
+Pass
+3
+Cu, e−, 100 keV
+FM exchange
+0.210750
+3,648
+Pass
+4
+Au, e−, 1 keV
+FM exchange
+8.94335
+3,648
+Pass
+5
+Au, e−, 100 keV
+FM exchange
+0.747618
+3,648
+Pass
+6
+Cu, e+, 1 keV
+No exchange
+4.12546
+3,648
+Pass
+7
+Cu, e+, 100 keV
+No exchange
+0.205941
+3,648
+Pass
+8
+Au, e−, 1 keV
+FM; Buckingham, α = 36 a03 (app-built deck)
+9.50602
+3,650
+Pass
+9
+Hg, e−, 1 keV
+FM; Buckingham, α = 33.9 a03 (app-built deck)
+9.82434
+3,650
+Pass
+10
+Cu, e+, 500 eV
+Buckingham, α = 42.5 a03 (app-built deck)
+4.88816
+3,650
+Pass
+11
+Au, e−, 1 keV
+FM; LDA absorption (app-built deck)
+8.02278
+3,654
+Pass
+12
+Hg, e−, 100 eV and 1 keV
+Official ELSEPA example: LDA polarization and absorption
+31.7987; 8.83717
+7,312
+Pass
+13
+H2O, e−, 100 and 200 eV
+Official ELSCATM example (molecule)
+n/a
+13,410
+Pass
+14
+Au+ (q = 1), e−, 1 keV
+FM; positive ion
+19.6338
+3,650
+Pass
+15
+Cu, e−, 1 keV
+FM; muffin-tin (solid)
+4.12421
+3,649
+Pass
+16
+Hg, e−, 100 eV
+FM; LDA polarization
+37.1256
+3,650
+Pass
+17
+Au, e−, 100 keV
+FM; Helm nucleus
+0.747618
+3,648
+Pass
+18
+Au, e−, 1 keV
+FM; TFD density
+11.2108
+3,654
+Pass
+19
+Au, e−, 1 keV
+FM; DHFS density
+8.00172
+3,654
+Pass
+20
+Au, e−, 1 keV
+FM; TFM density
+13.5487
+3,654
+Pass
+2.3.2. Comparison with the NIST reference database
+We also compared the results with the NIST Electron Elastic-Scattering Cross-Section Database (SRD 64) [17] for the five electron cases of Table 1 without polarization or absorption (retrieved 29 October 2026). The NIST values were computed by Salvat and co-workers with the same theory that underlies ELSEPA, so this comparison checks the implementation and its output processing against established reference values; it is not a validation of the physics against experiment. Over 255 angles (every 10°; every 1° for gold at 1 keV), the application agrees with NIST to within 0.04% in all total cross sections and DCS values (Table 2), including the deep DCS minima of gold, three to four orders of magnitude below the forward value.
+Table 2. Comparison with NIST SRD 64 [17] (electrons, Furness–McCarthy exchange). DCS differences are relative, over every 10° (every 1° for Au at 1 keV; NIST gives no 0° value at 100 keV).
+Target, energy
+σel, this software (a02)
+σel, NIST (a02)
+Difference in σel (%)
+Angles compared
+Max. DCS difference (%)
+Mean DCS difference (%)
+H, 1 keV
+0.102034
+0.1020399
+−0.006
+19
+0.003
+0.0005
+Cu, 1 keV
+4.87794
+4.878
+−0.001
+19
+0.004
+0.002
+Cu, 100 keV
+0.210750
+0.2108250
+−0.036
+18
+0.039
+0.018
+Au, 1 keV
+8.94335
+8.944
+−0.007
+181
+0.021
+0.003
+Au, 100 keV
+0.747618
+0.7478807
+−0.035
+18
+0.035
+0.015
+2.3.3. Tests of the application code
+Three further tests cover the surrounding code. Cases 8–11 of the parity test use decks written by the application’s input generator, guarding against input-formatting errors such as one, found during development, that misread the polarizability by a factor of 1022. A server test checks that the optional native server answers single runs, sweeps, and molecular runs with ELSEPA, returns errors for invalid input instead of approximate results, and uses the TypeScript model only on request. An output test checks that the application reads every quantity ELSEPA computes, that the spin-rotation functions computed from the amplitudes satisfy S2 + T2 + U2 = 1 to within 10−4 together with ELSEPA’s Sherman function, and that every model option reaches ELSEPA, as confirmed by ELSEPA’s output header.
+2.3.4. Manual checks and run time
+Earlier hand checks against a locally compiled ELSEPA (17 DCS values for H, Cu, and Au) were also identical. Table 3 compares run times with native ELSEPA in the CI run [18]: the browser engine takes 1.2–1.5 times as long, most for short runs dominated by start-up and about 1.25 times for longer ones. Single-energy calculations take from well under a second to a few seconds, which is adequate for interactive use; the advantage of the software is accessibility, not speed.
+Table 3. Run times of the WebAssembly engine and native gfortran ELSEPA for the same inputs (median of three runs on a GitHub Actions runner, AMD EPYC 9V45, including start-up and output) [18].
+Case
+WebAssembly
+Native gfortran
+Ratio (WASM / native)
+H, e−, 1 keV
+53 ms
+35 ms
+1.53
+Au, e−, 1 keV
+73 ms
+57 ms
+1.28
+Au, e−, 100 keV
+423 ms
+306 ms
+1.38
+Au, e−, 1 keV, Buckingham polarization
+770 ms
+603 ms
+1.28
+Au, e−, 1 keV, LDA absorption
+3.82 s
+3.02 s
+1.27
+Hg, e−, 100 eV + 1 keV (official example)
+9.29 s
+7.46 s
+1.25
+H2O, e−, 100 + 200 eV (official example)
+13.24 s
+10.67 s
+1.24
+3. Illustrative examples
+Consider 100 keV electrons on gold (Z = 79), available as a preset (Fig. 5). With a Fermi nucleus, the Dirac–Fock density, Furness–McCarthy exchange, and Buckingham polarization (which ELSEPA switches off above 10 keV), the application writes an ELSCATA input deck whose main keywords are:
+IZ 79, MNUCL 3, NELEC 79, MELEC 4, MUFFIN 0, IELEC -1, MEXCH 1, MCPOL 1, MABS 0, IHEF 2, EV 1.00000e+5
+The deck runs in the browser’s WebAssembly worker in about a second. The dashboard (Fig. 6) shows the integrated cross sections (σel = 0.748 a02, σ1 = 0.005 a02, σ2 = 0.011 a02, from 1,140 partial waves) and the DCS from 0° to 180°; further tabs show the Sherman and spin-rotation functions, a polar plot, the potentials, the phase shifts, and the input deck, and every result can be saved, compared, or exported.
+
+Fig. 6. Results dashboard for 100 keV electrons on gold: integrated cross sections, kinematics, and the DCS on a logarithmic scale.
+3.1. Workflow comparison (estimated)
+Table 4 compares the number of user actions needed for common tasks with native ELSEPA, with native ELSEPA plus custom scripts, and with this software. The counts are the authors’ estimates of typical workflows, not measurements from a user study.
+Table 4. Estimated number of user actions per task (authors’ estimates, not a user study).
+Task
+Native ELSEPA (manual compile + hand-edited input)
+Native ELSEPA + custom post-processing scripts
+Electron Scattering Simulator
+Single cross-section calculation (1 target, 1 energy, fixed model)
+~6 actions: compile → edit fixed-format input file → run from command line → locate output → parse columns → plot in external tool
+~7 actions: as left, plus running a parsing script (writing it not counted)
+~2 actions: fill in form → click Run (result parsed and plotted automatically)
+Comparing 2 potential models for the same target and energy
+~11 actions: repeat the full cycle twice, then merge two output files into one plot
+~9 actions: run twice; script merges outputs
+~4 actions: run and save each model → select both saved runs → choose overlay or percentage difference
+Energy sweep (10 energies), one target and model
+~50+ actions: edit and re-run for each energy, then assemble 10 output files
+~12 actions: loop script runs the energies (writing it not counted)
+~2 actions: open Energy Sweep → click Run (16 energies, 10 eV–1 MeV)
+Overlaying NIST reference data
+~5 additional actions: retrieve NIST values, convert units and format, merge into plot
+~3 additional actions: script fetches and reformats NIST data, if written for that case
+~2 additional actions: save NIST values as a two-column file → upload it (overlaid automatically)
+Switching target element or projectile (e− → e+)
+Full edit and re-run cycle (~6 actions)
+Same as left unless the script is parameterized (~6 actions)
+~2 actions: change selection → click Run
+4. Impact
+New research questions. Because a full ELSEPA calculation takes from well under a second to a few seconds in the browser, model dependence can be explored interactively rather than in batch: how the choice of exchange, correlation–polarization, absorption, nuclear, and density models moves the positions and depths of DCS minima and the Sherman function, across many targets and energies, or how muffin-tin and free-atom cross sections differ for a given solid. The WebAssembly module, which is checked against native ELSEPA on every change, can also be reused by other web-based tools, for example Monte Carlo transport demonstrations that need elastic cross sections on demand.
+Improvement of existing research. ELSEPA cross sections feed Monte Carlo simulations of electron transport, SEM imaging, and secondary-electron emission [9–14]. The software shortens the step of producing and checking them: a target, energy range, and model set are chosen in one form, energy sweeps run 16 energies in one action, runs can be compared as percentage differences, and measured or NIST data [17] can be overlaid on the calculated DCS. The parity and NIST tests (Section 2.3) mean that these numbers can be used in place of native ELSEPA output.
+Change in daily practice. The compile, edit, run, and parse cycle of native ELSEPA (Table 4) is replaced by a form and a button, on any computer with a browser, including laboratory or classroom machines where users cannot install compilers. This makes relativistic elastic-scattering calculations usable in teaching: students can see the effect of the projectile’s charge, the target’s atomic number, or the energy on the DCS and spin polarization within a single lecture.
+Use within and outside the intended user group. The software was released publicly in 2026; it has not yet been adopted outside the development team, and no publications that use it exist yet. To support uptake, the source code, tests, and documentation are public, a hosted instance is available, and version 1.2.0 is archived with a DOI [4] so that its use can be cited. The approach, f2c translation, compilation to WebAssembly, and continuous parity testing against native builds, is a reusable route for bringing other legacy scientific Fortran codes to the web without rewriting their physics.
+Commercial use. There is no commercial use. ELSEPA’s licence permits academic and non-profit use only, so the software is intended for research and education.
+5. Conclusions
+The Electron Scattering Simulator runs the original ELSEPA programs, compiled to WebAssembly, in an installable web interface, and adds energy sweeps, run comparison, and data overlay. Automated tests show that it reproduces every cross section and differential cross section of native ELSEPA exactly and agrees with the NIST database to within 0.04%. Its application code is released under the MIT license; the bundled ELSEPA code remains under its authors’ licence.
+Limitations remain: the engine is the 2005 version of ELSEPA, and the 2021 version [2], which computes phase shifts with RADIAL and uses the muffin-tin potential of Bote et al. [7], is not yet integrated; molecules are treated in ELSCATM’s independent-atom approximation; energy sweeps use a fixed grid; user-supplied electron densities are not supported; slowly converging calculations, such as positive ions, take noticeably longer in the browser; and independent adoption has yet to be demonstrated. Planned work includes integrating the 2021 version of ELSEPA, user-defined energy grids, user-supplied electron densities, extended molecular calculations, and links to reference databases.
+Acknowledgements
+The authors would like to express sincere gratitude to the HSTU Research Society for providing the institutional platform and supportive environment necessary for developing this software.
+CRediT authorship contribution statement
+Golam Kuadir Khan Prince: Conceptualization, Software, Validation, Visualization, Writing – original draft. Md. Mahabub Hossain: Supervision, Methodology, Writing – review &amp; editing. Pankaj Bhowmik: Investigation, Writing – review &amp; editing.
+Declaration of competing interest
+The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+Funding
+This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
+Data availability
+The software, test inputs, reference outputs, and validation scripts are openly available in the GitHub repository (code metadata C2) and archived on Zenodo [4]. The data of Tables 1–3, the per-angle NIST comparison, and the test output of the CI run [18] are provided as supplementary data (supplementary_data.pdf).
+Declaration of generative AI and AI-assisted technologies in the manuscript preparation process
+During the preparation of this work the authors used Claude (Anthropic) to assist with software development, test and figure scripts, and editing of the manuscript. After using this tool, the authors reviewed and edited the content as needed and take full responsibility for the content of the published article.
+References
+[1] F. Salvat, A. Jablonski, C.J. Powell, ELSEPA – Dirac partial-wave calculation of elastic scattering of electrons and positrons by atoms, positive ions and molecules, Comput. Phys. Commun. 165 (2005) 157–190. https://doi.org/10.1016/j.cpc.2004.09.006
+[2] F. Salvat, A. Jablonski, C.J. Powell, ELSEPA – Dirac partial-wave calculation of elastic scattering of electrons and positrons by atoms, positive ions and molecules (new version announcement), Comput. Phys. Commun. 261 (2021) 107704. https://doi.org/10.1016/j.cpc.2020.107704
+[3] J. Hidding, pyelsepa: a Python wrapper for ELSEPA, Netherlands eScience Center / Delft University of Technology, 2017. https://github.com/eScatter/pyelsepa, https://doi.org/10.5281/zenodo.1045193
+[4] G.K.K. Prince, M.M. Hossain, P. Bhowmik, Electron Scattering: a complete PWA of ELSEPA software with GUI (version 1.2.0) [software], Zenodo, 2026. https://doi.org/10.5281/zenodo.23761835
+[5] J.M. Fernández-Varea, R. Mayol, F. Salvat, Cross sections for elastic scattering of fast electrons and positrons by atoms, Nucl. Instrum. Methods Phys. Res. B 82 (1993) 39–45. https://doi.org/10.1016/0168-583X(93)95079-K
+[6] F. Salvat, J.M. Fernández-Varea, RADIAL: a Fortran subroutine package for the solution of the radial Schrödinger and Dirac wave equations, Comput. Phys. Commun. 240 (2019) 165–177. https://doi.org/10.1016/j.cpc.2019.02.011
+[7] D. Bote, F. Salvat, A. Jablonski, C.J. Powell, The effect of inelastic absorption on the elastic scattering of electrons and positrons in amorphous solids, J. Electron Spectrosc. Relat. Phenom. 175 (2009) 41–54. https://doi.org/10.1016/j.elspec.2009.07.003
+[8] G. Brassem, C. Viernes, G. Sciaini, On the overestimation of efficiency in relativistic electron scattering, Ultrafast Sci. 6 (2026) 0129. https://doi.org/10.34133/ultrafastscience.0129
+[9] H. Demers, N. Poirier-Demers, A.R. Couture, D. Joly, M. Guilmain, N. de Jonge, D. Drouin, Three-dimensional electron microscopy simulation with the CASINO Monte Carlo software, Scanning 33 (2011) 135–146. https://doi.org/10.1002/sca.20262
+[10] M. Novak, On the new and accurate (Goudsmit–Saunderson) model for describing e−/e+ multiple Coulomb scattering (Geant4 technical note), arXiv:2410.13361, 2024. https://doi.org/10.48550/arXiv.2410.13361
+[11] K.T. Arat, C.W. Hagen, Model sensitivity analysis of Monte-Carlo based SEM simulations, Results Phys. 19 (2020) 103545. https://doi.org/10.1016/j.rinp.2020.103545
+[12] J. Zhang, Y. Niu, R. Yan, R. Zhang, M. Cao, Y. Li, C. Liu, J. Zhang, W. Luo, An extension of first principle combined Monte Carlo method to simulate secondary electron yield of anisotropic crystal Al2O3, J. Appl. Phys. 135 (2024) 013301. https://doi.org/10.1063/5.0182083
+[13] H.I. Imtiaz, Y.B. Zou, S.F. Mao, M.S.S. Khan, Z.J. Ding, Monte Carlo study of the electron emission yields of germanium, J. Appl. Phys. 137 (2025) 065105. https://doi.org/10.1063/5.0251814
+[14] P. Guo, S.F. Mao, Y.B. Zou, T.F. Yang, H. Miao, Z.J. Ding, Monte Carlo simulation study on secondary electron yield of SiO2, Results Phys. 58 (2024) 107472. https://doi.org/10.1016/j.rinp.2024.107472
+[15] S.I. Feldman, D.M. Gay, M.W. Maimone, N.L. Schryer, A Fortran-to-C converter, Computing Science Technical Report No. 149, AT&amp;T Bell Laboratories, Murray Hill, NJ, 1990.
+[16] A. Zakai, Emscripten: an LLVM-to-JavaScript compiler, in: Proceedings of the ACM International Conference Companion on Object Oriented Programming Systems Languages and Applications (OOPSLA ’11), 2011, pp. 301–312. https://doi.org/10.1145/2048147.2048224
+[17] A. Jablonski, F. Salvat, C.J. Powell, NIST Electron Elastic-Scattering Cross-Section Database, Version 5.0, NIST Standard Reference Database 64, National Institute of Standards and Technology, Gaithersburg, MD. https://srdata.nist.gov/srd64/ (accessed 29 October 2026); Users’ Guide: https://doi.org/10.6028/NIST.NSRDS.64-2023
+[18] ELSEPA WebAssembly parity workflow (parity, output and server tests and benchmark), GitHub Actions run of 29 October 2026 on the version 1.2.0 code. https://github.com/The-Studio-of-Sadiq/Electron-Scattering/actions/runs/40854114170

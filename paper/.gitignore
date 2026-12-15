@@ -1,0 +1,5 @@
+node_modules/
+source/edge_profile/
+~$*
+*.tmp
+__pycache__/

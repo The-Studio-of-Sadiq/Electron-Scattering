@@ -1,0 +1,141 @@
+PASS  validation T1-4 [wasm vs validations] 3648 values, max rel diff 0.0e+0, 24 not identical
+PASS  validation T1-4 [wasm vs gfortran dcs_1p000e03.dat] 3648 values, max rel diff 0.0e+0, 24 not identical
+PASS  validation T4-6 [wasm vs validations] 3648 values, max rel diff 0.0e+0, 1 not identical
+PASS  validation T4-6 [wasm vs gfortran dcs_1p000e03.dat] 3648 values, max rel diff 0.0e+0, 1 not identical
+PASS  validation T7-9 [wasm vs validations] 3648 values, max rel diff 0.0e+0, 66 not identical
+PASS  validation T7-9 [wasm vs gfortran dcs_1p000e05.dat] 3648 values, max rel diff 0.0e+0, 66 not identical
+PASS  validation T10-12 [wasm vs validations] 3648 values, max rel diff 0.0e+0, 0 not identical
+PASS  validation T10-12 [wasm vs gfortran dcs_1p000e03.dat] 3648 values, max rel diff 0.0e+0, 0 not identical
+PASS  validation T13-15 [wasm vs validations] 3648 values, max rel diff 1.3e-6, 21 not identical
+PASS  validation T13-15 [wasm vs gfortran dcs_1p000e05.dat] 3648 values, max rel diff 1.3e-6, 21 not identical
+PASS  validation T16 [wasm vs validations] 3648 values, max rel diff 0.0e+0, 2 not identical
+PASS  validation T16 [wasm vs gfortran dcs_1p000e03.dat] 3648 values, max rel diff 0.0e+0, 2 not identical
+PASS  validation T17 [wasm vs validations] 3648 values, max rel diff 0.0e+0, 35 not identical
+PASS  validation T17 [wasm vs gfortran dcs_1p000e05.dat] 3648 values, max rel diff 0.0e+0, 35 not identical
+PASS  app: Au e- 1 keV Buckingham [wasm vs validations/T18/dcs_1p000e03.dat] 3650 values, max rel diff 0.0e+0, 10 not identical
+PASS  app: Au e- 1 keV Buckingham [wasm vs gfortran dcs_1p000e03.dat] 3650 values, max rel diff 0.0e+0, 10 not identical
+PASS  app: Hg e- 1 keV Buckingham [wasm vs validations/T19/dcs_1p000e03.dat] 3650 values, max rel diff 0.0e+0, 6 not identical
+PASS  app: Hg e- 1 keV Buckingham [wasm vs gfortran dcs_1p000e03.dat] 3650 values, max rel diff 0.0e+0, 6 not identical
+PASS  app: Cu e+ 500 eV Buckingham [wasm vs validations/T20/dcs_5p000e02.dat] 3650 values, max rel diff 0.0e+0, 184 not identical
+PASS  app: Cu e+ 500 eV Buckingham [wasm vs gfortran dcs_5p000e02.dat] 3650 values, max rel diff 0.0e+0, 184 not identical
+PASS  app: Au e- 1 keV absorption [wasm vs validations/T21/dcs_1p000e03.dat] 3654 values, max rel diff 0.0e+0, 0 not identical
+PASS  app: Au e- 1 keV absorption [wasm vs gfortran dcs_1p000e03.dat] 3654 values, max rel diff 0.0e+0, 0 not identical
+PASS  official: Hg e- 100 eV + 1 keV, LDA polarization + absorption [wasm vs official-2021] 3656 values, max rel diff 0.0e+0, 16 not identical
+PASS  official: Hg e- 100 eV + 1 keV, LDA polarization + absorption [wasm vs validations/T22/dcs_1p000e02.dat] 3656 values, max rel diff 0.0e+0, 3 not identical
+PASS  official: Hg e- 100 eV + 1 keV, LDA polarization + absorption [wasm vs validations/T22/dcs_1p000e03.dat] 3656 values, max rel diff 0.0e+0, 1 not identical
+PASS  official: Hg e- 100 eV + 1 keV, LDA polarization + absorption [wasm vs gfortran dcs_1p000e02.dat] 3656 values, max rel diff 0.0e+0, 3 not identical
+PASS  official: Hg e- 100 eV + 1 keV, LDA polarization + absorption [wasm vs gfortran dcs_1p000e03.dat] 3656 values, max rel diff 0.0e+0, 1 not identical
+PASS  official: Hg e- 100 eV + 1 keV, LDA polarization + absorption [gfortran vs official-2021] 3656 values, max rel diff 0.0e+0, 15 not identical
+PASS  official: H2O e- 500 eV with absorption (ELSCATM) [wasm vs validations/T23/dcs_001.dat] 3656 values, max rel diff 0.0e+0, 145 not identical
+PASS  official: H2O e- 500 eV with absorption (ELSCATM) [wasm vs validations/T23/dcs_008.dat] 3656 values, max rel diff 0.0e+0, 104 not identical
+PASS  official: H2O e- 500 eV with absorption (ELSCATM) [wasm vs validations/T23/dcs_5p000e02.dat] 3049 values, max rel diff 0.0e+0, 153 not identical
+PASS  official: H2O e- 500 eV with absorption (ELSCATM) [wasm vs gfortran dcs_001.dat] 3656 values, max rel diff 0.0e+0, 145 not identical
+PASS  official: H2O e- 500 eV with absorption (ELSCATM) [wasm vs gfortran dcs_008.dat] 3656 values, max rel diff 0.0e+0, 104 not identical
+PASS  official: H2O e- 500 eV with absorption (ELSCATM) [wasm vs gfortran dcs_5p000e02.dat] 3049 values, max rel diff 0.0e+0, 153 not identical
+PASS  app: Au+ e- 1 keV (ion, q = 1) [wasm vs gfortran dcs_1p000e03.dat] 3649 values, max rel diff 1.1e-6, 41 not identical
+PASS  app: Cu e- 1 keV muffin-tin (solid) [wasm vs gfortran dcs_1p000e03.dat] 3650 values, max rel diff 0.0e+0, 0 not identical
+PASS  app: Hg e- 100 eV LDA polarization [wasm vs gfortran dcs_1p000e02.dat] 3650 values, max rel diff 0.0e+0, 14 not identical
+PASS  app: Au e- 100 keV Helm nucleus [wasm vs gfortran dcs_1p000e05.dat] 3648 values, max rel diff 0.0e+0, 19 not identical
+PASS  app: Au e- 1 keV TFD density [wasm vs gfortran dcs_1p000e03.dat] 3654 values, max rel diff 0.0e+0, 0 not identical
+PASS  app: Au e- 1 keV DHFS density [wasm vs gfortran dcs_1p000e03.dat] 3654 values, max rel diff 0.0e+0, 0 not identical
+PASS  app: Au e- 1 keV TFM density [wasm vs gfortran dcs_1p000e03.dat] 3654 values, max rel diff 0.0e+0, 0 not identical
+PASS  app: Au e- 1 keV, user-supplied density (z_079.den as density.usr) [wasm vs gfortran dcs_1p000e03.dat] 3648 values, max rel diff 0.0e+0, 0 not identical
+All checks passed
+PASS  energyGrid: default list has 16 energies and passes validation
+PASS  energyGrid: logGrid generates correct endpoints and count
+PASS  energyGrid: parseEnergyList handles commas, spaces, semicolons, newlines, and 1e3/1E3
+PASS  energyGrid: validateEnergies sorts ascending and deduplicates
+PASS  energyGrid: validateEnergies flags every limit error
+PASS  densityFile: z_079.den parses to 777 points with electrons within 0.01 of 79.006
+PASS  densityFile: header/comment handling and normalized output format
+PASS  densityFile: accepts Fortran D exponents
+PASS  densityFile: flags each validation error
+PASS  buildAtomicInput: emits MELEC 5 for custom-file and throws without data
+PASS  wasm run of base with custom-file (z_079.den) matches dirac-fock numbers exactly
+PASS  wasm sweep with energies [150, 750, 3000] returns 3 results in order
+PASS  densityFile: keeps the numbers exactly as written (no rounding before ELSEPA)
+PASS  checkCustomDensity: re-validates client data and ignores other models
+PASS  energyGrid: logGrid rejects invalid arguments
+All checks passed
+PASS  density: integration of data/z_079.den gives ~79.006
+PASS  density: normalize gives exactly target N (rel error < 1e-9)
+PASS  density: radial scale keeps N within 1e-3
+PASS  density: ionize removes q within 1e-3 and keeps rho > 0
+PASS  density: ionize with negative q adds |q| electrons in the outer region
+PASS  density: truncate, smooth, mix keep rho > 0 and grid strictly increasing
+PASS  density: drag edit changes only the neighbourhood around centerR
+PASS  density: serialize -> parseDensityFile round trip has no errors and passes checkCustomDensity
+PASS  density: esfield.dat reader gives N = NELEC (within 1e-3) for Au MELEC 4 and Au+ MELEC 3
+PASS  density: round-tripped Au DF table reproduces MELEC 4 total cross section within 1e-4
+PASS  density: limits 999 points and MIN_DENSITY_POINTS = 5
+PASS  density: ELSEPA 2021 accepts 999 density points and rejects 1000
+PASS  patch: idempotence on repeated runs and failure on missing anchor
+PASS  default deck: Au e- 1 keV gives total elastic cross section 8.94335 a0^2
+PASS  official Hg LDA abs matches validations/official-2021/dcs_1p000e03.dat within tolerance
+PASS  nuclear overrides: NUCRAD 7.0 and NUCSKN 0.7 for Au Fermi model at 100 keV
+PASS  nuclear overrides: ATWGHT 250 updates atomic weight and nuclear radius
+PASS  anion: Cl- (Z=17, NELEC=18, Dirac-Fock) at 1 keV completes with finite cross section
+PASS  anion: Cl- (Z=17, NELEC=18, DHFS) at 1 keV completes with finite cross section
+PASS  anion: O- (Z=8, NELEC=9, Dirac-Fock) at 1 keV completes with finite cross section
+PASS  anion: O- (Z=8, NELEC=9, DHFS) at 1 keV completes with finite cross section
+PASS  molecular: official ELSCATM H2O example still runs
+PASS  deck snapshots unchanged without overrides
+PASS  overrides emit ATWGHT, NUCRAD, NUCSKN, VPOLB before EV
+PASS  r_c mapping: Au e- 1 keV Buckingham alpha 36 with polarizationCutoffA0 = 2.0 runs in WebAssembly and Bpol matches formula
+PASS  negative q builds NELEC = Z - q
+PASS  elsepaDefaultNuclear for Au Fermi matches ELSEPA printed Average radius
+PASS  angularGrid: validation, resampling, and partial cross section
+All checks passed
+PASS  atomic run uses native ELSEPA and matches validations/T10-12
+PASS  energy sweep runs native ELSEPA at every energy
+PASS  invalid input raises an error instead of returning approximate numbers
+PASS  molecular run uses native ELSCATM
+PASS  TypeScript model is used only when requested, and labelled as such
+PASS  /api/energy-sweep rejects an invalid energies array with 400
+PASS  custom-density simulation uses native ELSEPA with isolated density.usr and matches reference
+PASS  with default environment, the four source write endpoints return 403 and make no file changes
+All checks passed
+PASS  absorption cross section is read from the ELSEPA output
+PASS  absorption: complex phase shifts from dpwai.dat (eta < 1)
+PASS  no absorption: sigma_abs = 0 and real phase shifts
+PASS  spin functions T, U from f and g (absorption: none)
+PASS  spin functions T, U from f and g (absorption: staszewska-lda)
+PASS  ELSEPA warnings are passed on (ion: angular limit of the DCS)
+PASS  option reaches ELSEPA: positive ion (Au+, q = 1)
+PASS  option reaches ELSEPA: muffin-tin model (Cu in a solid)
+PASS  option reaches ELSEPA: muffin-tin radius set by the user
+PASS  option reaches ELSEPA: LDA correlation-polarization
+PASS  option reaches ELSEPA: Helm nuclear model
+PASS  option reaches ELSEPA: Thomas-Fermi-Dirac density
+PASS  option reaches ELSEPA: Dirac-Hartree-Fock-Slater density
+PASS  option reaches ELSEPA: Thomas-Fermi-Moliere density
+PASS  option reaches ELSEPA: Dirac-Fock density (default)
+PASS  ELSEPA input deck builder audits all editable and ignored fields
+All checks passed
+Machine: AMD EPYC 9V45 96-Core Processor (4 threads), linux 7.0.0-1020-azure, Node v22.23.5
+Median of 3 runs per case.
+| Case | WebAssembly | Native gfortran | Ratio (WASM / native) |
+|---|---|---|---|
+| H, e-, 1 keV | 139 ms | 105 ms | 1.32 |
+| Au, e-, 1 keV | 226 ms | 193 ms | 1.17 |
+| Au, e-, 100 keV | 1.48 s | 1.07 s | 1.38 |
+| Au, e-, 1 keV, Buckingham polarization | 12.06 s | 10.05 s | 1.20 |
+| Au, e-, 1 keV, LDA absorption | 3.02 s | 2.06 s | 1.47 |
+| Hg, e-, 100 eV + 1 keV (official example) | 83.76 s | 41.42 s | 2.02 |
+| H2O, e-, 500 eV with absorption (official example) | 21.85 s | 11.84 s | 1.84 |
+PASS  browser-only simulation: Au e- 1 keV cross section = 8.94335 a0^2
+PASS  offline simulation: Service Worker cached app and reproduces 8.94335 a0^2
+Browser: Chrome/158.0.8127.36 (Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36)
+Platform: linux 7.0.0-1020-azure, Hardware Concurrency: 4 threads
+Median of 3 runs measured around fetch('/api/simulate') in-page.
+| Case | Browser WebAssembly |
+|---|---|
+| H, e-, 1 keV | 125 ms |
+| Au, e-, 1 keV | 217 ms |
+| Au, e-, 100 keV | 1.42 s |
+| Au, e-, 1 keV, Buckingham polarization | 11.75 s |
+| Au, e-, 1 keV, LDA absorption | 2.89 s |
+| Hg, e-, 100 eV + 1 keV (official example) | 66.16 s |
+| H2O, e-, 500 eV with absorption (official example) | 18.85 s |
+PASS  browser benchmark completed successfully
+All checks passed
