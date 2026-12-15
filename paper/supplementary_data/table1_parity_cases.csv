@@ -1,0 +1,22 @@
+case,reference_folder_in_validations,target,projectile,energy,model_options,sigma_el_a0^2,values_compared_with_native,result
+1,T1-4,H,e-,1 keV,FM exchange,0.102034,3648,pass
+2,T4-6,Cu,e-,1 keV,FM exchange,4.87794,3648,pass
+3,T7-9,Cu,e-,100 keV,FM exchange,0.210750,3648,pass
+4,T10-12,Au,e-,1 keV,FM exchange,8.94335,3648,pass
+5,T13-15,Au,e-,100 keV,FM exchange,0.747618,3648,pass
+6,T16,Cu,e+,1 keV,No exchange,4.12546,3648,pass
+7,T17,Cu,e+,100 keV,No exchange,0.205941,3648,pass
+8,T18,Au,e-,1 keV,"FM; Buckingham, alpha = 36 a0^3 (app-built deck)",9.50614,3650,pass
+9,T19,Hg,e-,1 keV,"FM; Buckingham, alpha = 33.9 a0^3 (app-built deck)",9.82447,3650,pass
+10,T20,Cu,e+,500 eV,"Buckingham, alpha = 42.5 a0^3 (app-built deck)",4.88820,3650,pass
+11,T21,Au,e-,1 keV,FM; LDA absorption (app-built deck),8.02280,3654,pass
+12,T22,Hg,e-,100 eV and 1 keV,Official ELSEPA 2021 example: LDA polarization and absorption,31.8004; 8.83729,7312,pass
+13,T23,H2O,e-,500 eV,"Official ELSCATM 2021 example (molecule; Buckingham polarization, LDA absorption)",4.86247 (coherent),10361,pass
+14,,Au+ (q = 1),e-,1 keV,FM; positive ion,43.4776 (theta > 0.5 deg),3649,pass
+15,,Cu,e-,1 keV,FM; muffin-tin (solid),4.11235,3650,pass
+16,,Hg,e-,100 eV,FM; LDA polarization,37.1270,3650,pass
+17,,Au,e-,100 keV,FM; Helm nucleus,0.747618,3648,pass
+18,,Au,e-,1 keV,FM; TFD density,11.2108,3654,pass
+19,,Au,e-,1 keV,FM; DHFS density,8.00173,3654,pass
+20,,Au,e-,1 keV,FM; TFM density,13.5487,3654,pass
+21,,Au,e-,1 keV,FM; user-supplied density (gold's Dirac-Fock table as a user file),8.94335,3648,pass

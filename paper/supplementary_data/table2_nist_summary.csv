@@ -1,0 +1,6 @@
+target,energy,sigma_el_app_a0^2,sigma_el_nist_a0^2,sigma_el_diff_percent,angles_compared,max_abs_dcs_diff_percent,mean_abs_dcs_diff_percent
+H,1 keV,0.102034,0.1020399,-0.006,19,0.0029,0.0005
+Cu,1 keV,4.87794,4.878,-0.001,19,0.0039,0.0015
+Cu,100 keV,0.21075,0.210825,-0.036,18,0.0394,0.0183
+Au,1 keV,8.94335,8.944,-0.007,181,0.0211,0.0026
+Au,100 keV,0.747618,0.7478807,-0.035,18,0.0349,0.0151

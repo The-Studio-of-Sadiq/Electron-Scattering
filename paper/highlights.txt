@@ -1,0 +1,7 @@
+Highlights
+
+- Runs the unmodified ELSEPA Fortran code in the web browser via WebAssembly
+- Graphical workbench for electron/positron elastic scattering by atoms and molecules
+- Cross sections identical to native ELSEPA in 20 automated parity test cases
+- Agrees with the NIST SRD 64 database to within 0.04% at 255 scattering angles
+- Installs as an offline web app; runs at 1.2 to 1.5 times native ELSEPA time

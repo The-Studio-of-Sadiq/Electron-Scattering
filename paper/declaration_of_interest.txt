@@ -1,0 +1,11 @@
+Declaration of interests
+
+[X] The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+[ ] The authors declare the following financial interests/personal relationships which may be considered as potential competing interests:
+
+Manuscript: Electron Scattering Simulator: A Web-Based Physics Workbench for ELSEPA Dirac Partial-Wave Calculations of Electron/Positron–Atom Scattering
+Authors: Golam Kuadir Khan Prince, Md. Mahabub Hossain, Pankaj Bhowmik
+
+Note: Elsevier asks for this statement as a .docx made with its Declaration of Interests tool
+(https://declarations.elsevier.com). Choose the first option there; the text above is what it should say.

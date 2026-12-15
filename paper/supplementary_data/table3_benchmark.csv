@@ -1,0 +1,8 @@
+case,native_gfortran_ms,webassembly_browser_ms,ratio_browser_over_native,webassembly_nodejs_ms,ratio_nodejs_over_native
+"H, e-, 1 keV",105,125,1.19,139,1.32
+"Au, e-, 1 keV",193,217,1.12,226,1.17
+"Au, e-, 100 keV",1070,1420,1.33,1480,1.38
+"Au, e-, 1 keV, Buckingham polarization",10050,11750,1.17,12060,1.20
+"Au, e-, 1 keV, LDA absorption",2060,2890,1.40,3020,1.47
+"Hg, e-, 100 eV + 1 keV (official example)",41420,66160,1.60,83760,2.02
+"H2O, e-, 500 eV with absorption (official example)",11840,18850,1.59,21850,1.85
